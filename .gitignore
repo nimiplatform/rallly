@@ -14,6 +14,14 @@ node_modules
 
 # production
 /build
+dist/
+dist-web/
+dist-electron/
+dist-electron-package/
+dist-mobile/
+**/.vite/
+.nimi/local/
+*.nimiapp
 
 # misc
 .DS_Store

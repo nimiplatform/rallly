@@ -58,6 +58,12 @@ Contributions are welcome! Have a look at the [contributing guide](CONTRIBUTING.
 
 Rallly is open-source under the GNU Affero General Public License Version 3 (AGPLv3) or any later version. See [LICENSE](LICENSE) for more detail.
 
+## 🔌 Nimi Adaptation
+
+- **Upstream repository:** https://github.com/lukevella/rallly
+- **Upstream baseline commit:** `817103b68fbf9bf428611050ece91f8333a2ceaa`
+- **Carriers:** `managed-web`, `web` (`access_mode: guest-preview`, local-first React + Vite + TypeScript + Tailwind workspace with optional Nimi AI Scheduling Assistant via slot `scheduler`).
+
 ## 💚 Sponsors
 
 Thank you to our sponsors for making this project possible.

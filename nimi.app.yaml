@@ -1,0 +1,53 @@
+schema_version: 2
+app_id: io.github.nimiplatform.rallly
+profile: standalone
+manifest_role: submitted-input
+carriers:
+  - managed-web
+  - web
+locales:
+  en:
+    display_name: Rallly
+    summary: Schedule group meetings with an offline availability matrix, consensus ranking, .ics export, and an optional AI Scheduling Assistant.
+  zh:
+    display_name: Rallly
+    summary: 本地优先的团队会议投票与共识排期应用，支持多时区可用性矩阵、.ics 日历导出与可选 AI 排期助手。
+surface_tone: auto
+access_mode: guest-preview
+app_access:
+  - runtime.consume
+ai_slots:
+  - slot_id: scheduler
+    capability_contract: text.generate
+    label: AI Scheduling Assistant
+    description: Builds meeting polls from natural language and drafts consensus recommendations and confirmation invites.
+    required: true
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+desktop:
+  window:
+    title_bar_style: hidden
+metadata:
+  icon: assets/icon.png
+  author: nimiplatform
+  homepage_url: https://github.com/nimiplatform/rallly
+  support_url: https://github.com/nimiplatform/rallly/issues
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4438
+  web:
+    command: pnpm run dev:web-renderer
+    local_port: 4438
