@@ -1,47 +1,40 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { nimiAppVitePlugin } from '@nimiplatform/app-tools/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { nimiAppVitePlugin } from '@nimiplatform/app-tools/vite';
 import { defineConfig } from 'vite';
 
-const ROOT_DIR = import.meta.dirname;
+const repoRoot = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig(({ mode }) => {
-  const isWebTarget = mode === 'web' || mode === 'web-release' || process.env.NIMI_APP_CARRIER === 'web';
+export default defineConfig(() => {
+  const outDir = path.resolve(repoRoot, 'dist/renderer');
+
   return {
-    root: ROOT_DIR,
+    root: repoRoot,
     base: './',
-    cacheDir: path.join(ROOT_DIR, '.vite'),
-    optimizeDeps: {
-      entries: [path.join(ROOT_DIR, 'index.html')],
-    },
     plugins: [
-      nimiAppVitePlugin({ root: ROOT_DIR }),
-      react(),
+      nimiAppVitePlugin({
+        root: repoRoot,
+      }),
       tailwindcss(),
+      react(),
     ],
     resolve: {
       alias: {
-        '@': path.join(ROOT_DIR, 'src'),
+        '@': path.resolve(repoRoot, 'src'),
       },
     },
     build: {
-      outDir: path.join(ROOT_DIR, isWebTarget ? 'dist-web' : 'dist/renderer'),
+      outDir,
       emptyOutDir: true,
+      sourcemap: false,
+      minify: true,
     },
     server: {
-      watch: {
-        ignored: [
-          '**/.nimi/local/**',
-          '**/dist/**',
-          '**/dist-web/**',
-          '**/dist-electron/**',
-          '**/dist-electron-package/**',
-          '**/dist-mobile/**',
-          '**/apps/**',
-          '**/packages/**',
-        ],
-      },
+      host: '127.0.0.1',
+      port: 4438,
+      strictPort: true,
     },
   };
 });

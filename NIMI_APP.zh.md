@@ -1,37 +1,30 @@
-# Rallly
+# Rallly 会议排期伴侣
 
-无需反复邮件确认，轻松协调团队会议时间。Rallly 提供本地优先的会议时间投票工作区，内置可用性矩阵、双时区对照、实时共识排序、`.ics` 日历导出以及可选的 AI 排期助手。
+Rallly 会议排期伴侣是原生 Nimi 桌面客户端，通过官方 **OpenAPI v1** 直连你的**自建 Rallly 服务器**（或 **Rallly Cloud Pro** 空间）。你可以查看真实投票选项与参与者回应、复制公开投票链接让他人无需登录直接投票、经明确确认后创建/确认排期/删除投票、导出 `.ics` 日历文件，并按需调用 Nimi Runtime 的 **AI 排期助手**。
 
-## 当前可用功能
+## 快速开始
 
-- **可用性投票矩阵** — 点击任意单元格在 **可以（Yes）**、**如有需要（If need be）** 和 **不行（No）** 之间切换，系统会实时计算并高亮最优时间段。
-- **双时区对照查看** — 同时以主时区和次时区（例如旧金山与东京）展示候选时间段，跨时区协作一目了然。
-- **创建、编辑与定稿投票** — 自由添加候选日期、开始时间、会议时长、参与人和讨论备注，一键确定最终会议时间。
-- **导出日历邀请与便携 JSON** — 为定稿或排名第一的时间段导出标准 `.ics` 日历文件，或通过 JSON 导出和导入完整投票数据。
-- **AI 排期助手（可选）** — 打开 **AI Assistant** 抽屉，用自然语言一键生成结构化投票方案，或基于当前投票与备注生成共识分析与会议确认通知。
+1. **生成 Space API Key** — 在自建 Rallly（所有空间免费支持 API v1）或 Rallly Cloud Pro 空间的 **Space Settings -> API Keys** 中创建 API Key。
+2. **连接服务器** — 启动后输入你的 Rallly 服务器地址（如 `https://rallly.example.com` 或 `https://api.rallly.co`）和 Space API Key，点击 **Test Connection** 验证后再点击 **Connect to Rallly**。
+3. **查看投票与分享真实链接** — 选择任意投票即可查看所有候选时间、实时票数与参与者可用性矩阵；复制服务器生成的真实 `inviteUrl` 给其他浏览器投票后点击 **Refresh** 即可看到最新票数。
+4. **创建、定档或删除投票** — 创建新投票、定档最终时间（可选是否通知参与者）及删除投票均需明确二次确认后才向服务器提交写入请求。
 
-## 快速上手
+## 配置与 AI 助手
 
-1. 启动 Rallly 后即可直接进入内置示例投票 **Q1 Architecture Review**，无需登录或配置服务器。
-2. 点击投票矩阵中的单元格体验实时共识排序，或点击 **New Poll** 创建自己的会议投票。
-3. 点击最优时间段的 **Finalize** 定稿并下载 `.ics` 日历邀请，或打开 **AI Assistant** 通过自然语言创建新投票。
-
-## 配置与 AI 说明
-
-- 投票管理、矩阵表决、评论、`.ics` 导出与 JSON 导入导出均支持离线本地使用，无需登录账号。
-- 使用 **AI 排期助手** 时，按提示连接 Nimi 并在 Nimi Center 为 **AI Scheduling Assistant**（`scheduler`）槽位配置文本生成模型即可。
+- 连接自建 Rallly 后即可直接使用全部排期与管理功能，启动时不强制登录 Nimi。
+- 点击 **AI Assistant** 可按需调用 `scheduler` 文本生成槽位总结共识与冲突、起草确认通知或从自然语言生成投票草案（草案仍需在创建弹窗中核对确认后才会发布）。
 
 ## 数据与隐私
 
-- 所有投票、表决记录、备注与时区偏好均保存在本地设备的浏览器/应用存储（`localStorage`）中。
-- 不依赖外部数据库、邮件服务器或第三方埋点统计。
-- 仅在您主动触发 **AI 排期助手** 时，才会通过 Nimi Runtime 将您输入的提示词或当前投票摘要发送至您选定的 `scheduler` 模型。
+- 服务器地址与经 Electron `safeStorage` 加密的 Space API Key 保存在本机 Nimi Host Profile 的 `userData/rallly-companion/` 目录中，绝不以明文落盘；若系统加密不可用，密钥仅保留在当前会话内存中。
+- 所有请求均经由受控主进程代理转发至你明确配置的服务器源，渲染进程无法读取原始 API Key。
 
-## 使用限制
+## 已知限制
 
-- 本版本为本地优先的 Nimi 适配版本，不包含托管 PostgreSQL 数据库或邮件推送服务。如需与成员共享结果，可导出 `.ics` 日历文件或便携 JSON 投票文件。
+- 需要可访问的自建 Rallly（支持 OpenAPI v1）或 Rallly Cloud Pro 空间（免费版 Rallly Cloud 会返回 `403 SPACE_NOT_PRO`）。
+- 未连接服务器时不提供虚假演示数据。
 
-## 帮助与源码
+## 帮助与上游项目
 
-- 问题反馈与支持：https://github.com/nimiplatform/rallly/issues
+- 问题反馈：https://github.com/nimiplatform/rallly/issues
 - 上游开源项目（AGPL-3.0）：https://github.com/lukevella/rallly

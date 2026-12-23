@@ -1,8 +1,9 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-const ROOT_DIR = import.meta.dirname;
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: ROOT_DIR,
@@ -13,9 +14,9 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'happy-dom',
+    environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx}'],
-    globals: false,
+    globals: true,
     restoreMocks: true,
     clearMocks: true,
   },

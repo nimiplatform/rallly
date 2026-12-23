@@ -1,1 +1,0 @@
-export const ACCOUNT_DELETION_GRACE_DAYS = 7;
