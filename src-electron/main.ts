@@ -97,7 +97,7 @@ const chromeHost = createNimiElectronAppChromeHost({
       Menu.buildFromTemplate(template as Electron.MenuItemConstructorOptions[]),
     setApplicationMenu: (menu) => Menu.setApplicationMenu(menu as Electron.Menu | null),
   },
-  metadata: { name: 'Rallly', version: '4.18.0' },
+  metadata: { name: 'Rallly', version: '4.18.1' },
   titleBarStyle: 'native',
 });
 
