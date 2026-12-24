@@ -29,5 +29,5 @@ Rallly Companion is a native Nimi Desktop client that connects directly to your 
 
 ## Help and source
 
-- Report issues or get help: https://github.com/nimiplatform/rallly/issues
+- Report issues or get help: [Nimi Issues](https://github.com/nimiplatform/nimi/issues)
 - Upstream open-source project (AGPL-3.0): https://github.com/lukevella/rallly

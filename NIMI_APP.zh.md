@@ -26,5 +26,5 @@ Rallly 会议排期伴侣是原生 Nimi 桌面客户端，通过官方 **OpenAPI
 
 ## 帮助与上游项目
 
-- 问题反馈：https://github.com/nimiplatform/rallly/issues
+- 问题反馈：[Nimi Issues](https://github.com/nimiplatform/nimi/issues)
 - 上游开源项目（AGPL-3.0）：https://github.com/lukevella/rallly
